@@ -42,12 +42,11 @@ class System:
                 raise ValueError("tilt must be between 0 and 90 degrees")
             if self.azimuth is not None and not -180 <= self.azimuth <= 180:
                 raise ValueError("azimuth must be between -180 and 180 degrees")
-            p["angle"] = 0 if self.tilt is None else self.tilt
-            if self.azimuth is None:
-                p["optimalinclination"] = 0
-                p["aspect"] = 0
+            if self.tilt is None:
+                p["optimalinclination"] = 1      # best tilt for the given direction
             else:
-                p["aspect"] = self.azimuth
+                p["angle"] = self.tilt
+            p["aspect"] = 0 if self.azimuth is None else self.azimuth
         return p
 
 

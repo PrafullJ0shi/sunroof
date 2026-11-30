@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sunroof"
+version = "0.1.0"
+description = "Rooftop solar yield and avoided grid CO2 for any location, from PVGIS data"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Prafull Joshi", email = "prafulljoshi92@gmail.com"}]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sunroof = "sunroof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

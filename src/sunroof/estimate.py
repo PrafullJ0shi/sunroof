@@ -94,3 +94,10 @@ def bill_share(annual_kwh: float, monthly_use_kwh: float) -> float:
     if monthly_use_kwh <= 0:
         raise ValueError("monthly use must be positive")
     return min(1.0, annual_kwh / (12 * monthly_use_kwh))
+
+
+def kwp_for_use(monthly_use_kwh: float, kwh_per_kwp: float) -> float:
+    """Peak power whose yearly yield equals a household's yearly use."""
+    if monthly_use_kwh <= 0 or kwh_per_kwp <= 0:
+        raise ValueError("use and yield must be positive")
+    return 12 * monthly_use_kwh / kwh_per_kwp
