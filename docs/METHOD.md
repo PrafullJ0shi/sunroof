@@ -39,7 +39,7 @@ CO2 avoided (kg) = yearly yield (kWh) x grid emission factor (kg CO2/kWh)
 
 The default factor is 0.727 kg per kWh, the weighted average emission rate of the Indian grid
 for FY 2023-24 including renewables, from the Central Electricity Authority's
-[CO2 Baseline Database for the Indian Power Sector](https://cea.nic.in/cdm-co2-baseline-database/),
+[CO2 Baseline Database for the Indian Power Sector](https://cea.nic.in/api/cdm-report-version/view-pdf/en/76),
 version 20.0 (December 2024), Table S. `--grid india-combined` uses the combined margin
 (0.757) from the same table, which some carbon accounting methods prefer, and `--grid 0.5`
 accepts any number for another country.
@@ -57,5 +57,5 @@ kWp needed = 12 x monthly use / yearly yield per kWp
 ## Caching
 
 Each PVGIS answer is stored in `.sunroof-cache/` under a hash of the request URL, so repeat
-runs and the tests work offline. PVGIS limits clients to 30 calls per second; the tool makes
+runs and the tests work offline. The tool makes
 one call per estimate and 26 for `orient`.
