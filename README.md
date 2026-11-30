@@ -130,7 +130,7 @@ tests/                      pytest suite and a recorded PVGIS answer
 
 ## Credits
 
-Solar data: PVGIS © European Union, 2001-2026 (reuse authorised with acknowledgement).
+Solar data: PVGIS © European Union, 2001-2026 (reproduction authorised, source acknowledged).
 Grid factor: Central Electricity Authority, CO2 Baseline Database for the Indian Power
 Sector, version 20.0. Fonts: Young Serif and IBM Plex Sans (SIL Open Font License). This
 project was built with AI-assisted coding. Every number in it comes from a script in this
