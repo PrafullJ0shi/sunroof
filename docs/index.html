@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sunroof: rooftop solar yield and avoided CO2</title>
+<meta name="description" content="How much electricity solar panels on your roof would make each month in ten Indian cities, and how much grid CO2 that avoids. Figures from PVGIS 5.3.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>sunroof</h1>
+    <p class="muted">How much electricity would solar panels on this roof make each month, and how much grid CO2 would that avoid? Sunlight and yield figures come from the European Commission's PVGIS 5.3 model, 19 years of weather data.</p>
+  </header>
+
+  <form id="f" class="grid">
+    <label>City <select id="city"></select></label>
+    <label>Size by
+      <select id="by"><option value="area">roof area (m²)</option><option value="kwp">panel power (kWp)</option></select>
+    </label>
+    <label><span id="sizeLabel">Usable roof area (m²)</span> <input id="size" type="number" min="1" step="any" value="30" inputmode="decimal"></label>
+    <label>Panels face
+      <select id="face">
+        <option value="best">the best direction</option>
+        <option value="south">south</option><option value="south-east">south-east</option><option value="south-west">south-west</option>
+        <option value="east">east</option><option value="west">west</option>
+      </select>
+    </label>
+    <label>Tilt <select id="tilt"><option value="best">best for the city</option><option>0</option><option>10</option><option>20</option><option>30</option><option>40</option></select></label>
+    <label>Your use (kWh a month, optional) <input id="use" type="number" min="0" step="any" placeholder="e.g. 250" inputmode="decimal"></label>
+  </form>
+
+  <section id="out" aria-live="polite">
+    <p class="kicker muted" id="sys"></p>
+    <p class="big"><span id="annual"></span> <span class="unit">kWh a year</span></p>
+    <p id="facts"></p>
+    <svg id="chart" viewBox="0 0 640 240" role="img" aria-labelledby="chartTitle"><title id="chartTitle">Monthly yield</title></svg>
+    <dl id="detail"></dl>
+  </section>
+
+  <section>
+    <h2>Ten cities, best orientation</h2>
+    <p class="muted small">Yearly yield of 1 kWp of panels at the tilt and direction PVGIS finds best, and the grid CO2 it avoids at the CEA average of 0.727 kg per kWh.</p>
+    <table id="cities"><thead><tr><th>City</th><th>kWh per kWp</th><th>Best tilt</th><th>Weakest month</th><th>kg CO2 avoided per kWp</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <section>
+    <h2>What this assumes</h2>
+    <ul class="small">
+      <li>Crystalline silicon panels on an open-rack mount, 14% system losses (cables, inverter, dust), the PVGIS default. Shade from nearby buildings and trees is not included.</li>
+      <li>Roof area becomes panel power at 0.18 kWp per m²: 20% efficient modules covering 90% of the area.</li>
+      <li>Avoided CO2 uses the Indian grid's weighted average for FY 2023-24, 0.727 kg CO2 per kWh (Central Electricity Authority, CO2 Baseline Database v20.0). Real savings depend on which power stations the solar output displaces.</li>
+      <li>"Matches your use" compares yearly totals, as under net metering. Without storage, night-time use still comes from the grid.</li>
+      <li>The year-to-year range is one standard deviation of PVGIS's yearly totals over 2005-2023.</li>
+    </ul>
+  </section>
+
+  <footer class="small muted"><a href="https://github.com/PrafullJ0shi/sunroof">Source, command line tool and method on GitHub</a> · MIT licence · data: PVGIS © European Union, 2001-2026</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

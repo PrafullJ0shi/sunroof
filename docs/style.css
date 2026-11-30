@@ -1,0 +1,26 @@
+:root { --paper:#FAF9F6; --ink:#1B1D22; --muted:#5B606B; --rule:#DAD7CF; --accent:#B5651D; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --paper:#14161A; --ink:#ECEAE5; --muted:#A2A6AF; --rule:#2C2F36; --accent:#E9A15B; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.55 "IBM Plex Sans", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+h1 { font: 400 56px/1 "Young Serif", Georgia, serif; margin: 0 0 16px; }
+h2 { font: 400 26px/1.2 "Young Serif", Georgia, serif; margin: 48px 0 8px; }
+.muted { color: var(--muted); } .small { font-size: 15px; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px 20px; margin: 32px 0; }
+label { display:flex; flex-direction:column; gap:6px; font-weight:600; font-size:15px; }
+select, input { font: inherit; font-weight:400; color: var(--ink); background: var(--paper); border:1px solid var(--rule); border-radius:4px; padding:8px 10px; }
+select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+#out { border-top:1px solid var(--rule); padding-top: 20px; }
+.kicker { margin:0; font-size:15px; }
+.big { font: 400 64px/1.1 "Young Serif", Georgia, serif; color: var(--accent); margin: 8px 0; }
+.big .unit { font: 400 22px "IBM Plex Sans", sans-serif; color: var(--muted); }
+#chart { width:100%; height:auto; margin: 12px 0; }
+#chart .bar { fill: var(--accent); } #chart text { fill: var(--muted); font: 13px "IBM Plex Sans", sans-serif; } #chart line { stroke: var(--rule); }
+dl { display:grid; grid-template-columns: max-content 1fr; gap: 6px 20px; margin: 16px 0 0; }
+dt { color: var(--muted); } dd { margin: 0; }
+table { width:100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align:left; padding: 8px 6px; border-bottom: 1px solid var(--rule); }
+th { color: var(--muted); font-weight: 600; } td:not(:first-child), th:not(:first-child) { text-align: right; }
+ul { padding-left: 20px; } li { margin: 6px 0; }
+a { color: inherit; }
+footer { margin-top: 48px; border-top:1px solid var(--rule); padding-top: 16px; }

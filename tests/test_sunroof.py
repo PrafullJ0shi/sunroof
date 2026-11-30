@@ -90,3 +90,13 @@ def test_cli_text_output(monkeypatch, capsys):
 def test_cli_unknown_city():
     with pytest.raises(SystemExit):
         cli.main(["estimate", "--city", "atlantis", "--kwp", "1"])
+
+
+def test_site_data_is_consistent():
+    d = json.loads((Path(__file__).parents[1] / "docs" / "data.json").read_text(encoding="utf-8"))
+    assert len(d["cities"]) == 10
+    for name, c in d["cities"].items():
+        assert len(c["grid"]) == len(d["tilts"]) * len(d["faces"]) == 25
+        assert sum(c["best"]["monthly"]) == pytest.approx(c["best"]["annual"], abs=1.0)
+        # PVGIS's optimum is at least as good as every fixed orientation on the page
+        assert all(g["annual"] <= c["best"]["annual"] + 0.5 for g in c["grid"].values()), name
