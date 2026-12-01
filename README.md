@@ -13,6 +13,8 @@
   <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en"><img alt="Data: PVGIS 5.3" src="https://img.shields.io/badge/data-PVGIS%205.3-B5651D"></a>
 </p>
 
+# sunroof: a rooftop solar panel calculator for monthly energy yield and CO2 savings, using PVGIS data
+
 **sunroof** tells a household or a school how much electricity solar panels on their roof
 would make each month, how much that varies from year to year, how much grid CO2 it avoids,
 and what a flat or east-facing roof costs against the ideal. Yield figures come from PVGIS
@@ -103,6 +105,14 @@ The web page cannot call PVGIS directly (it does not allow requests from other w
 `scripts/build_site_data.py` stores per-kWp answers for ten cities, five tilts and five
 directions in `docs/data.json`, and the page scales them by system size.
 
+```mermaid
+flowchart LR
+  I["location, roof area,<br/>tilt, direction"] --> A["PVGIS 5.3 PVcalc API"]
+  A --> Y["monthly kWh,<br/>yearly total and spread"]
+  Y --> C["x 0.727 kg CO2/kWh<br/>(CEA grid factor)"]
+  A -.->|"pre-computed for 10 cities"| W["docs/data.json<br/>web page"]
+```
+
 ## Tests
 
 ```powershell
@@ -110,6 +120,8 @@ pytest                              # 14 tests, offline (a recorded PVGIS answer
 python scripts/build_site_data.py   # refresh docs/data.json (about 260 PVGIS calls)
 python scripts/results.py           # the tables in docs/RESULTS.md
 ```
+
+Result on 1 December 2026: 14 passed, 0 failed (offline, with a recorded PVGIS answer).
 
 ## Project layout
 
@@ -127,6 +139,20 @@ tests/                      pytest suite and a recorded PVGIS answer
 
 [Method](docs/METHOD.md) · [Results](docs/RESULTS.md) · [Roadmap](docs/ROADMAP.md) ·
 [Changelog](CHANGELOG.md) · [Design notes](DESIGN.md)
+
+## Roadmap
+
+- Shade, from a user-entered horizon profile that PVGIS accepts as `userhorizon`.
+- Payback time from a user-entered system cost and tariff, with no built-in prices.
+- Any location on the web page through a small proxy.
+
+Full list: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Limits
+
+- Shade is not modelled, so a shaded roof will make less than shown.
+- The web page covers ten Indian cities; the command line covers anywhere PVGIS does.
+- The CO2 figure uses one national average grid factor (FY 2023-24), not the hour-by-hour grid mix.
 
 ## Credits
 
